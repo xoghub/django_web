@@ -1,3 +1,21 @@
 from django.shortcuts import render
+from .models import Book, BookInstance, Author, Language, Genre
 
 # Create your views here.
+def index(request):
+    num_books = Book.objects.all().count()
+    num_instances = BookInstance.objects.all().count()
+
+    num_instances_available = BookInstance.objects.filter(status__exact='a').count()
+    num_authors = Author.objects.count()
+    genre_list = Genre.objects.all()
+
+    context = {
+        'num_books': num_books,
+        'num_instances': num_instances,
+        'num_instances_available': num_instances_available,
+        'num_authors': num_authors,
+        'genre_list': genre_list,
+    }
+
+    return render(request=request, template_name='index.html', context=context)
